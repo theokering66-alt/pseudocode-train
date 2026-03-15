@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGCSE 0478 Pseudocode Trainer</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111827;
+      --panel-2: #0f172a;
+      --border: #243041;
+      --text: #e5eefc;
+      --muted: #9fb0c9;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --code-bg: #050b16;
+      --line-bg: #0c1424;
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #12203b 0%, var(--bg) 45%);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 820px;
+      line-height: 1.5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      padding: 20px 20px 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .menu .btn {
+      width: 100%;
+      justify-content: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #0d1728;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      border-color: #3a4a61;
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #0ea5e9;
+      color: white;
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, #0369a1, #0891b2);
+      border-color: #22d3ee;
+      color: white;
+    }
+
+    .btn.soft {
+      background: #111c2f;
+    }
+
+    .hidden { display: none !important; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      border: 1px solid var(--border);
+      background: #0b1628;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .question-box,
+    .info-box,
+    .hint-box,
+    .model-box,
+    .output-box,
+    .lesson-box,
+    .scheme-item {
+      background: #0a1324;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .question-box,
+    .model-box pre,
+    .output-box,
+    .editor-textarea,
+    .code-line-numbers {
+      font-family: "Consolas", "Courier New", monospace;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.95fr;
+      gap: 24px;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .editor-shell {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+
+    .editor-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      color: var(--muted);
+      font-size: 12px;
+      background: #09111f;
+    }
+
+    .editor-area {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      min-height: 430px;
+    }
+
+    .code-line-numbers {
+      margin: 0;
+      padding: 16px 10px;
+      text-align: right;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #6f86a8;
+      background: var(--line-bg);
+      border-right: 1px solid var(--border);
+      user-select: none;
+      white-space: pre-wrap;
+    }
+
+    .editor-textarea {
+      width: 100%;
+      min-height: 430px;
+      border: 0;
+      outline: none;
+      resize: none;
+      padding: 16px;
+      line-height: 1.65;
+      font-size: 14px;
+      background: var(--code-bg);
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .panel-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .score-big {
+      font-size: 38px;
+      font-weight: 800;
+    }
+
+    .progress {
+      width: 100%;
+      height: 12px;
+      background: #0a1324;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      transition: width 0.25s ease;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0a1628;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .success, .issue, .tip {
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .success {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #dcfce7;
+    }
+
+    .issue {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fee2e2;
+    }
+
+    .tip {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fef3c7;
+    }
+
+    .scheme-list {
+      display: grid;
+      gap: 12px;
+      max-height: 430px;
+      overflow: auto;
+    }
+
+    .scheme-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .scheme-desc {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .scheme-score {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: #101c31;
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .lesson-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #0a1324;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .lesson-btn.active {
+      border-color: #38bdf8;
+      background: rgba(14, 165, 233, 0.15);
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .spacer-12 { height: 12px; }
+    .spacer-16 { height: 16px; }
+    .spacer-20 { height: 20px; }
+
+    @media (max-width: 1100px) {
+      .layout,
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hero">
+      <div class="eyebrow">Pseudocode Pro Practice</div>
+      <h1>IGCSE 0478 Pseudocode Trainer</h1>
+      <p class="subtitle">Practice IGCSE 0478 pseudocode with instant marking, guided learning, run previews, and a clear marking scheme to help you improve step by step.</p>
+    </div>
+
+    <div class="layout">
+      <div class="card menu">
+        <div class="card-header">
+          <h2 class="card-title">Menu</h2>
+        </div>
+        <div class="card-body">
+          <button class="btn active" id="menuPractice">Practice and marking</button>
+          <button class="btn" id="menuLearn">Learning</button>
+          <button class="btn" id="menuScheme">Marking scheme</button>
+        </div>
+      </div>
+
+      <div>
+        <div id="practiceView">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Challenge</h2>
+            </div>
+            <div class="card-body">
+              <p class="muted">Read the question, write your pseudocode answer below, run a preview, and then check your marks and feedback.</p>
+              <div class="spacer-12"></div>
+              <div class="tags">
+                <span class="tag" id="tagTopic"></span>
+                <span class="tag" id="tagLevel"></span>
+                <span class="tag" id="tagMode"></span>
+                <span class="tag" id="tagMarks"></span>
+              </div>
+              <div class="actions">
+                <button class="btn soft" id="easyBtn">Easy</button>
+                <button class="btn soft active" id="mediumBtn">Medium</button>
+                <button class="btn soft" id="hardBtn">Hard</button>
+                <button class="btn soft" id="clearBtn">Clear</button>
+                <button class="btn primary" id="nextBtn">Next question</button>
+              </div>
+              <div class="spacer-16"></div>
+              <div class="question-box" id="questionBox"></div>
+            </div>
+          </div>
+
+          <div class="spacer-20"></div>
+
+          <div class="main-grid">
+            <div class="panel-stack">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Answer editor</h2>
+                </div>
+                <div class="card-body">
+                  <p class="muted">Type your answer in exam style pseudocode. Press Enter to run a quick preview, or use the Run button.</p>
+                  <div class="spacer-12"></div>
+                  <div class="editor-toolbar" id="snippetBar"></div>
+                  <div class="editor-shell">
+                    <div class="editor-topbar">
+                      <span>pseudocode.0478</span>
+                      <span id="wordCount">0 words</span>
+                    </div>
+                    <div class="editor-area">
+                      <pre class="code-line-numbers" id="lineNumbers">1</pre>
+                      <textarea class="editor-textarea" id="codeInput" spellcheck="false" placeholder="DECLARE Number : INTEGER
+DECLARE Total : INTEGER
+Total ← 0
+FOR Counter ← 1 TO 5
+    INPUT Number
+    Total ← Total + Number
+NEXT Counter
+OUTPUT Total
+
+Write your pseudocode here..."></textarea>
+                    </div>
+                  </div>
+                  <div class="actions">
+                    <button class="btn primary" id="runBtn">Run code</button>
+                    <button class="btn soft" id="hintBtn">Show hints</button>
+                    <button class="btn soft" id="modelBtn">Show model answer</button>
+                  </div>
+                  <div class="spacer-16"></div>
+                  <div class="hint-box hidden" id="hintBox"></div>
+                  <div class="spacer-16 hidden" id="hintSpacer"></div>
+                  <div class="model-box hidden" id="modelBox"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-stack">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Run preview</h2>
+                </div>
+                <div class="card-body">
+                  <p class="muted">This area estimates what your pseudocode would do using sample inputs.</p>
+                  <div class="spacer-12"></div>
+                  <div class="info-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                      <strong>Status</strong>
+                      <span class="status-pill" id="runStatus">Waiting</span>
+                    </div>
+                    <div class="output-box" id="runOutput"></div>
+                    <div class="spacer-12"></div>
+                    <div id="runNotes"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Live mark</h2>
+                </div>
+                <div class="card-body">
+                  <p class="muted">Your score updates from the mark points the app detects in your answer.</p>
+                  <div class="spacer-12"></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="muted">Score</span>
+                    <span class="score-big" id="scoreBig">0/0</span>
+                  </div>
+                  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="muted">Percentage</span>
+                    <span id="percentText">0%</span>
+                  </div>
+                  <div class="spacer-12"></div>
+                  <span class="status-pill" id="gradeComment">Keep practicing.</span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Marking</h2>
+                </div>
+                <div class="card-body">
+                  <div>
+                    <strong>What you did well</strong>
+                    <div class="spacer-12"></div>
+                    <div id="strengthsBox"></div>
+                  </div>
+                  <div class="spacer-16"></div>
+                  <div>
+                    <strong>Improve next</strong>
+                    <div class="spacer-12"></div>
+                    <div id="nextStepBox"></div>
+                  </div>
+                  <div class="spacer-16"></div>
+                  <div>
+                    <strong>Possible issues</strong>
+                    <div class="spacer-12"></div>
+                    <div id="issuesBox"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Mark breakdown</h2>
+                </div>
+                <div class="card-body">
+                  <div class="scheme-list" id="breakdownList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="learnView" class="hidden">
+          <div class="main-grid" style="grid-template-columns: 320px 1fr;">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Learning topics</h2></div>
+              <div class="card-body lesson-list" id="lessonList"></div>
+            </div>
+            <div class="panel-stack">
+              <div class="card">
+                <div class="card-header"><h2 class="card-title" id="lessonTitle"></h2></div>
+                <div class="card-body">
+                  <div class="lesson-box" id="lessonSummary"></div>
+                  <div class="spacer-16"></div>
+                  <div id="lessonBlocks"></div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">Question walkthrough</h2></div>
+                <div class="card-body">
+                  <p class="muted">Use this to learn how a full exam style solution is built.</p>
+                  <div class="spacer-12"></div>
+                  <div class="question-box" id="walkthroughQuestion"></div>
+                  <div class="spacer-16"></div>
+                  <div class="lesson-box" id="walkthroughConcept"></div>
+                  <div class="spacer-16"></div>
+                  <div class="lesson-box" id="walkthroughSteps"></div>
+                  <div class="spacer-16"></div>
+                  <div class="model-box"><pre id="walkthroughModel" style="margin:0;white-space:pre-wrap;"></pre></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="schemeView" class="hidden">
+          <div class="panel-stack">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Marking scheme explorer</h2></div>
+              <div class="card-body">
+                <div class="actions" id="schemeQuestionButtons"></div>
+                <div class="spacer-16"></div>
+                <div class="question-box" id="schemeQuestion"></div>
+              </div>
+            </div>
+            <div class="main-grid" style="grid-template-columns: 1fr 1fr;">
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">Official style breakdown</h2></div>
+                <div class="card-body">
+                  <div class="scheme-list" id="schemeBreakdown"></div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">Model answer and tips</h2></div>
+                <div class="card-body">
+                  <div class="model-box"><pre id="schemeModel" style="margin:0;white-space:pre-wrap;"></pre></div>
+                  <div class="spacer-16"></div>
+                  <div class="lesson-box" id="schemeHints"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questionBank = [
+      {
+        id: 1,
+        topic: "Loops and totals",
+        level: "Beginner",
+        marks: 8,
+        concept: "Using a loop to repeatedly input values and build a running total.",
+        steps: [
+          "DECLARE the variables you need.",
+          "Set Total to 0 before starting the loop.",
+          "Use a loop to INPUT 5 numbers.",
+          "Add each number to Total inside the loop.",
+          "OUTPUT Total at the end."
+        ],
+        question: "Write pseudocode to:\n1. Input 5 numbers\n2. Find the total\n3. Output the total",
+        keyChecks: [
+          { label: "Takes input", marks: 1, patterns: ["input", "read"] },
+          { label: "Uses a loop", marks: 1, patterns: ["for", "while", "repeat"] },
+          { label: "Initialises total", marks: 1, patterns: ["total ← 0", "total <- 0", "total = 0", "total=0"] },
+          { label: "Adds number to total", marks: 2, patterns: ["total ← total +", "total <- total +", "total = total +"] },
+          { label: "Outputs total", marks: 1, patterns: ["output total", "print total", "display total"] },
+          { label: "Uses exam style structure", marks: 2, patterns: ["declare", "next", "endwhile", "until"] }
+        ],
+        hints: [
+          "Start by setting TOTAL to 0 before the loop.",
+          "Inside the loop, INPUT one number each time.",
+          "After input, add that number to TOTAL.",
+          "At the end, OUTPUT TOTAL."
+        ],
+        modelAnswer: "DECLARE Number : INTEGER\nDECLARE Total : INTEGER\nTotal ← 0\nFOR Counter ← 1 TO 5\n    INPUT Number\n    Total ← Total + Number\nNEXT Counter\nOUTPUT Total"
+      },
+      {
+        id: 2,
+        topic: "Selection",
+        level: "Beginner",
+        marks: 8,
+        concept: "Using IF, ELSE and ENDIF to make a decision.",
+        steps: [
+          "INPUT the value first.",
+          "Use IF to test the condition.",
+          "For even numbers, use MOD 2.",
+          "Use ELSE for the other result.",
+          "Close the structure with ENDIF."
+        ],
+        question: "Write pseudocode to:\n1. Input a number\n2. Output \"Even\" if it is even\n3. Otherwise output \"Odd\"",
+        keyChecks: [
+          { label: "Takes input", marks: 1, patterns: ["input", "read"] },
+          { label: "Uses IF statement", marks: 1, patterns: ["if"] },
+          { label: "Checks for even using MOD", marks: 2, patterns: ["mod", "mod 2"] },
+          { label: "Outputs Even", marks: 1, patterns: ['output "even"', 'print "even"', 'display "even"', "output even"] },
+          { label: "Outputs Odd", marks: 1, patterns: ['output "odd"', 'print "odd"', 'display "odd"', "output odd"] },
+          { label: "Closes IF properly", marks: 2, patterns: ["then", "else", "endif"] }
+        ],
+        hints: [
+          "Use Number MOD 2.",
+          "If the remainder is 0, the number is even.",
+          "Remember ELSE and ENDIF."
+        ],
+        modelAnswer: "DECLARE Number : INTEGER\nINPUT Number\nIF Number MOD 2 = 0 THEN\n    OUTPUT \"Even\"\nELSE\n    OUTPUT \"Odd\"\nENDIF"
+      },
+      {
+        id: 3,
+        topic: "Arrays",
+        level: "Intermediate",
+        marks: 10,
+        concept: "Using an array to store values and compare them one by one.",
+        steps: [
+          "DECLARE the array and Largest.",
+          "Use a loop to INPUT values into the array.",
+          "Set Largest to the first array value.",
+          "Loop through the remaining values.",
+          "Update Largest when a bigger value is found.",
+          "OUTPUT Largest."
+        ],
+        question: "Write pseudocode to:\n1. Input 5 numbers into an array\n2. Find the largest number\n3. Output the largest number",
+        keyChecks: [
+          { label: "Declares array or indexed values", marks: 1, patterns: ["array", "["] },
+          { label: "Uses input", marks: 1, patterns: ["input", "read"] },
+          { label: "Uses loop for 5 values", marks: 2, patterns: ["for", "while", "repeat"] },
+          { label: "Initialises largest", marks: 2, patterns: ["largest ←", "largest <-", "largest ="] },
+          { label: "Compares current value with largest", marks: 2, patterns: ["> largest", "if"] },
+          { label: "Updates largest", marks: 1, patterns: ["largest ←", "largest <-", "largest ="] },
+          { label: "Outputs largest", marks: 1, patterns: ["output largest", "print largest", "display largest"] }
+        ],
+        hints: [
+          "Store the 5 values first.",
+          "Set Largest to the first array value before comparing the rest.",
+          "Use IF to update Largest when a bigger value is found."
+        ],
+        modelAnswer: "DECLARE Number : ARRAY[1:5] OF INTEGER\nDECLARE Largest : INTEGER\nFOR Counter ← 1 TO 5\n    INPUT Number[Counter]\nNEXT Counter\nLargest ← Number[1]\nFOR Counter ← 2 TO 5\n    IF Number[Counter] > Largest THEN\n        Largest ← Number[Counter]\n    ENDIF\nNEXT Counter\nOUTPUT Largest"
+      },
+      {
+        id: 4,
+        topic: "Validation",
+        level: "Intermediate",
+        marks: 10,
+        concept: "Repeating input until valid data is entered.",
+        steps: [
+          "INPUT a value inside a loop.",
+          "Check whether the value is within the allowed range.",
+          "Keep repeating until the value is valid.",
+          "OUTPUT the final message after the loop."
+        ],
+        question: "Write pseudocode to keep inputting a number until the user enters a value between 1 and 10 inclusive. Then output \"Accepted\".",
+        keyChecks: [
+          { label: "Uses input", marks: 1, patterns: ["input", "read"] },
+          { label: "Uses repetition", marks: 2, patterns: ["repeat", "until", "while", "endwhile"] },
+          { label: "Checks lower bound", marks: 2, patterns: [">= 1", ">=1", "< 1"] },
+          { label: "Checks upper bound", marks: 2, patterns: ["<= 10", "<=10", "> 10"] },
+          { label: "Stops when valid", marks: 2, patterns: ["until", "while"] },
+          { label: "Outputs Accepted", marks: 1, patterns: ["accepted"] }
+        ],
+        hints: [
+          "A REPEAT UNTIL loop works well here.",
+          "The number is valid only when it is from 1 to 10 inclusive.",
+          "You can also use a WHILE loop if you write the condition correctly."
+        ],
+        modelAnswer: "DECLARE Number : INTEGER\nREPEAT\n    INPUT Number\nUNTIL Number >= 1 AND Number <= 10\nOUTPUT \"Accepted\""
+      },
+      {
+        id: 5,
+        topic: "Searching",
+        level: "Advanced",
+        marks: 12,
+        concept: "Searching through an array using a flag variable to track whether a match is found.",
+        steps: [
+          "DECLARE the array, search value and Found flag.",
+          "Set Found to FALSE before searching.",
+          "INPUT all array values.",
+          "INPUT the search value.",
+          "Loop through the array and compare each value.",
+          "Set Found to TRUE if a match is found.",
+          "OUTPUT Found or Not Found at the end."
+        ],
+        question: "Write pseudocode to:\n1. Input 10 numbers into an array\n2. Input a search value\n3. Output \"Found\" if the value exists in the array\n4. Otherwise output \"Not Found\"",
+        keyChecks: [
+          { label: "Uses array", marks: 1, patterns: ["array", "["] },
+          { label: "Inputs 10 values", marks: 2, patterns: ["for", "1 to 10", "1 TO 10"] },
+          { label: "Inputs search value", marks: 1, patterns: ["search", "target"] },
+          { label: "Uses a flag or found variable", marks: 2, patterns: ["found", "flag"] },
+          { label: "Searches through array", marks: 2, patterns: ["if", "number[", "="] },
+          { label: "Sets flag when matched", marks: 2, patterns: ["found ← true", "found <- true", "found = true"] },
+          { label: "Outputs Found or Not Found", marks: 2, patterns: ["found", "not found"] }
+        ],
+        hints: [
+          "Use a Boolean variable like Found.",
+          "Set Found to FALSE before the loop.",
+          "If a match is found, change Found to TRUE.",
+          "At the end, output based on the value of Found."
+        ],
+        modelAnswer: "DECLARE Number : ARRAY[1:10] OF INTEGER\nDECLARE SearchValue : INTEGER\nDECLARE Found : BOOLEAN\nFound ← FALSE\nFOR Counter ← 1 TO 10\n    INPUT Number[Counter]\nNEXT Counter\nINPUT SearchValue\nFOR Counter ← 1 TO 10\n    IF Number[Counter] = SearchValue THEN\n        Found ← TRUE\n    ENDIF\nNEXT Counter\nIF Found = TRUE THEN\n    OUTPUT \"Found\"\nELSE\n    OUTPUT \"Not Found\"\nENDIF"
+      }
+    ];
+
+    const lessons = [
+      {
+        id: "basics",
+        title: "Pseudocode basics",
+        summary: "Learn the main IGCSE pseudocode words and what they do.",
+        blocks: [
+          { heading: "Input and output", body: "Use INPUT to accept data from the user and OUTPUT to display a result." },
+          { heading: "Variables", body: "Use DECLARE to show the name and type of a variable. Then use ← to store a value." },
+          { heading: "Exam style", body: "IGCSE pseudocode usually uses clear keywords like IF, THEN, ELSE, ENDIF, FOR, NEXT, WHILE and ENDWHILE." }
+        ]
+      },
+      {
+        id: "selection",
+        title: "Selection and decisions",
+        summary: "Use IF statements to choose between two or more actions.",
+        blocks: [
+          { heading: "IF structure", body: "A basic decision uses IF condition THEN followed by the action. Use ELSE for the other choice and ENDIF to close it." },
+          { heading: "Comparison", body: "Conditions often use =, >, <, >= or <=. For even numbers, use MOD 2." },
+          { heading: "Common mistake", body: "Do not forget ENDIF. In exam answers, clear structure helps you gain marks." }
+        ]
+      },
+      {
+        id: "loops",
+        title: "Loops and repetition",
+        summary: "Learn when to use FOR, WHILE and REPEAT UNTIL.",
+        blocks: [
+          { heading: "FOR loop", body: "Use FOR when you know exactly how many times something repeats." },
+          { heading: "WHILE loop", body: "Use WHILE when the loop should keep going while a condition is true." },
+          { heading: "REPEAT UNTIL", body: "Use REPEAT UNTIL when you want the loop body to run at least once before checking the condition." }
+        ]
+      },
+      {
+        id: "arrays",
+        title: "Arrays and searching",
+        summary: "Store many values and work through them one by one.",
+        blocks: [
+          { heading: "Arrays", body: "An array stores multiple values of the same type, for example ARRAY[1:5] OF INTEGER." },
+          { heading: "Index", body: "Each position in the array has an index, such as Number[1] or Number[5]." },
+          { heading: "Searching", body: "To search an array, compare each item with the search value and use a Boolean flag if needed." }
+        ]
+      }
+    ];
+
+    const snippets = [
+      "DECLARE ",
+      "INPUT ",
+      "OUTPUT ",
+      "IF  THEN\n    \nENDIF",
+      "ELSE",
+      "FOR Counter ← 1 TO \nNEXT Counter",
+      "WHILE  DO\n    \nENDWHILE",
+      "REPEAT\n    \nUNTIL ",
+      "ARRAY[1:5] OF INTEGER",
+      "MOD",
+      "AND",
+      "OR",
+      "TRUE",
+      "FALSE",
+      "←"
+    ];
+
+    let activeMenu = "practice";
+    let questionIndex = 0;
+    let lessonIndex = 0;
+    let difficulty = "Medium";
+
+    const codeInput = document.getElementById("codeInput");
+    const lineNumbers = document.getElementById("lineNumbers");
+    const wordCount = document.getElementById("wordCount");
+    const hintBox = document.getElementById("hintBox");
+    const hintSpacer = document.getElementById("hintSpacer");
+    const modelBox = document.getElementById("modelBox");
+
+    function normalize(text) {
+      return text.toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    function includesAny(code, patterns, strictness) {
+      const text = normalize(code);
+      if (patterns.some(pattern => text.includes(pattern.toLowerCase()))) return true;
+
+      if (strictness === "Easy") {
+        return patterns.some(pattern => {
+          const token = pattern.toLowerCase().split(" ")[0].replace(/[^a-z0-9\[\]<>==]/g, "");
+          return token && text.includes(token);
+        });
+      }
+
+      if (strictness === "Medium") {
+        return patterns.some(pattern => {
+          const words = pattern.toLowerCase().split(" ").filter(Boolean);
+          return words.some(word => word.length > 2 && text.includes(word));
+        });
+      }
+
+      return false;
+    }
+
+    function detectIssues(code, mode) {
+      const text = normalize(code);
+      const issues = [];
+
+      if (!text) return ["You have not written any pseudocode yet."];
+
+      if (text.includes("console.log") || text.includes("printf") || text.includes("system.out") || text.includes("def ") || text.includes("range(")) {
+        issues.push("This looks partly like a programming language, not plain IGCSE pseudocode.");
+      }
+      if (!/(input|read)/i.test(text)) issues.push("Your answer does not clearly show where input is taken.");
+      if (!/(output|print|display)/i.test(text)) issues.push("Your answer does not clearly show the final output.");
+      if ((text.includes("if") && !text.includes("endif")) || (text.includes("while") && !text.includes("endwhile")) || (text.includes("for") && !text.includes("next"))) {
+        issues.push("One or more control structures may not be closed properly.");
+      }
+      if (!text.includes("←") && !text.includes("<-") && !text.includes("=")) issues.push("No assignment line is visible.");
+      if (mode === "Hard" && !text.includes("declare")) issues.push("Hard mode expects clearer IGCSE style declarations where needed.");
+
+      return issues;
+    }
+
+    function markAnswer(question, answer, mode) {
+      const breakdown = question.keyChecks.map(check => {
+        const hit = includesAny(answer, check.patterns, mode);
+        return {
+          ...check,
+          hit,
+          awarded: hit ? check.marks : 0
+        };
+      });
+
+      const rawScore = breakdown.reduce((sum, item) => sum + item.awarded, 0);
+      const total = breakdown.reduce((sum, item) => sum + item.marks, 0);
+      const percentage = total ? Math.round((rawScore / total) * 100) : 0;
+      const strengths = breakdown.filter(item => item.hit).map(item => item.label);
+      const missing = breakdown.filter(item => !item.hit).map(item => item.label);
+      const issues = detectIssues(answer, mode);
+
+      let gradeComment = "Keep practicing.";
+      if (percentage >= 85) gradeComment = "Excellent. This is a strong exam style attempt.";
+      else if (percentage >= 65) gradeComment = "Good job. Most key steps are present.";
+      else if (percentage >= 40) gradeComment = "You have the main idea, but some important parts are missing.";
+      else gradeComment = "This needs more structure. Use the hints and try again.";
+
+      return {
+        breakdown,
+        rawScore,
+        total,
+        percentage,
+        strengths,
+        missing,
+        issues,
+        nextStep: missing.length ? `Work on this next: ${missing[0]}.` : "Nice work. Compare your answer to the model answer and tighten the exam style.",
+        gradeComment
+      };
+    }
+
+    function buildRunPreview(question, answer) {
+      const text = normalize(answer);
+      if (!text) {
+        return {
+          status: "Waiting",
+          output: ["Write your answer, then press Run or hit Enter."],
+          notes: ["This preview estimates what your pseudocode would do."]
+        };
+      }
+
+      if (question.id === 1) {
+        return text.includes("total")
+          ? { status: "Run complete", output: ["Input sample: 4, 7, 3, 6, 5", "Expected output: 25"], notes: ["Your answer looks like it is trying to total 5 numbers."] }
+          : { status: "Partial run", output: ["Could not confirm the total result."], notes: ["Make sure you initialise Total, add each input, and output the final value."] };
+      }
+
+      if (question.id === 2) {
+        return text.includes("mod") && text.includes("even") && text.includes("odd")
+          ? { status: "Run complete", output: ["Input: 8 → Even", "Input: 5 → Odd"], notes: ["Your answer looks like an even or odd check."] }
+          : { status: "Partial run", output: ["Could not confirm both Even and Odd outputs."], notes: ["Use MOD 2 and show both possible outputs."] };
+      }
+
+      if (question.id === 3) {
+        return text.includes("largest")
+          ? { status: "Run complete", output: ["Input sample: 8, 12, 4, 9, 7", "Expected output: 12"], notes: ["Your answer looks like it is finding the largest number."] }
+          : { status: "Partial run", output: ["Could not confirm the largest value output."], notes: ["Store values, compare them, update Largest, then output it."] };
+      }
+
+      if (question.id === 4) {
+        return (text.includes("repeat") || text.includes("while")) && text.includes("accepted")
+          ? { status: "Run complete", output: ["Input: 15 → asks again", "Input: 7 → Accepted"], notes: ["Your answer looks like validation between 1 and 10 inclusive."] }
+          : { status: "Partial run", output: ["Could not confirm the validation loop."], notes: ["Use repetition and stop only when the value is valid."] };
+      }
+
+      return text.includes("found") && text.includes("not found")
+        ? { status: "Run complete", output: ["Search value: 7 → Found", "Search value: 11 → Not Found"], notes: ["Your answer looks like a search using a Found flag."] }
+        : { status: "Partial run", output: ["Could not confirm both Found and Not Found outputs."], notes: ["Use a flag variable and output both possible results at the end."] };
+    }
+
+    function updateLineNumbers() {
+      const count = Math.max(1, codeInput.value.split("\n").length);
+      lineNumbers.textContent = Array.from({ length: count }, (_, i) => i + 1).join("\n");
+      wordCount.textContent = `${codeInput.value.trim() ? codeInput.value.trim().split(/\s+/).length : 0} words`;
+    }
+
+    function insertSnippet(snippet) {
+      const start = codeInput.selectionStart;
+      const end = codeInput.selectionEnd;
+      const before = codeInput.value.slice(0, start);
+      const after = codeInput.value.slice(end);
+      codeInput.value = before + snippet + after;
+      codeInput.focus();
+      codeInput.setSelectionRange(start + snippet.length, start + snippet.length);
+      updateLineNumbers();
+      renderPractice();
+    }
+
+    function filteredQuestions() {
+      if (difficulty === "Easy") return questionBank.filter(q => q.level === "Beginner");
+      if (difficulty === "Medium") return questionBank.filter(q => q.level === "Beginner" || q.level === "Intermediate");
+      return questionBank;
+    }
+
+    function nextQuestion() {
+      const filtered = filteredQuestions();
+      const current = questionBank[questionIndex];
+      const idx = Math.max(0, filtered.findIndex(q => q.id === current.id));
+      const next = filtered[(idx + 1) % filtered.length];
+      questionIndex = questionBank.findIndex(q => q.id === next.id);
+      codeInput.value = "";
+      hintBox.classList.add("hidden");
+      hintSpacer.classList.add("hidden");
+      modelBox.classList.add("hidden");
+      updateLineNumbers();
+      renderAll();
+    }
+
+    function clearAnswer() {
+      codeInput.value = "";
+      hintBox.classList.add("hidden");
+      hintSpacer.classList.add("hidden");
+      modelBox.classList.add("hidden");
+      updateLineNumbers();
+      renderPractice();
+    }
+
+    function renderPractice() {
+      const q = questionBank[questionIndex];
+      const result = markAnswer(q, codeInput.value, difficulty);
+      const preview = buildRunPreview(q, codeInput.value);
+
+      document.getElementById("tagTopic").textContent = `Topic: ${q.topic}`;
+      document.getElementById("tagLevel").textContent = `Question level: ${q.level}`;
+      document.getElementById("tagMode").textContent = `Marking mode: ${difficulty}`;
+      document.getElementById("tagMarks").textContent = `Marks: ${q.marks}`;
+      document.getElementById("questionBox").textContent = q.question;
+
+      document.getElementById("runStatus").textContent = preview.status;
+      document.getElementById("runOutput").innerHTML = preview.output.map(line => `<div>${line}</div>`).join("");
+      document.getElementById("runNotes").innerHTML = preview.notes.map(note => `<div class="muted">${note}</div>`).join("");
+
+      document.getElementById("scoreBig").textContent = `${result.rawScore}/${result.total}`;
+      document.getElementById("percentText").textContent = `${result.percentage}%`;
+      document.getElementById("progressBar").style.width = `${result.percentage}%`;
+      document.getElementById("gradeComment").textContent = result.gradeComment;
+
+      document.getElementById("strengthsBox").innerHTML = result.strengths.length
+        ? result.strengths.map(item => `<div class="success">${item}</div>`).join("")
+        : `<div class="tip">No strong points detected yet. Start with the hints.</div>`;
+
+      document.getElementById("nextStepBox").innerHTML = `<div class="tip">${result.nextStep}</div>`;
+
+      document.getElementById("issuesBox").innerHTML = result.issues.length
+        ? result.issues.map(issue => `<div class="issue">${issue}</div>`).join("")
+        : `<div class="success">No major issues detected yet.</div>`;
+
+      document.getElementById("breakdownList").innerHTML = result.breakdown.map(item => `
+        <div class="scheme-item">
+          <div>
+            <div><strong>${item.label}</strong></div>
+            <div class="scheme-desc">Looks for: ${item.patterns.join(" , ")}</div>
+          </div>
+          <div class="scheme-score">${item.awarded}/${item.marks}</div>
+        </div>
+      `).join("");
+
+      hintBox.innerHTML = `<strong>Hints</strong><div class="spacer-12"></div>${q.hints.map(h => `<div class="tip">${h}</div>`).join("")}`;
+      modelBox.innerHTML = `<strong>Model answer</strong><div class="spacer-12"></div><pre style="margin:0;white-space:pre-wrap;">${q.modelAnswer}</pre>`;
+
+      document.getElementById("easyBtn").classList.toggle("active", difficulty === "Easy");
+      document.getElementById("mediumBtn").classList.toggle("active", difficulty === "Medium");
+      document.getElementById("hardBtn").classList.toggle("active", difficulty === "Hard");
+    }
+
+    function renderLearn() {
+      const currentLesson = lessons[lessonIndex];
+      const q = questionBank[questionIndex];
+
+      document.getElementById("lessonList").innerHTML = lessons.map((lesson, index) => `
+        <button class="lesson-btn ${index === lessonIndex ? "active" : ""}" onclick="selectLesson(${index})">
+          <div><strong>${lesson.title}</strong></div>
+          <div class="scheme-desc">${lesson.summary}</div>
+        </button>
+      `).join("");
+
+      document.getElementById("lessonTitle").textContent = currentLesson.title;
+      document.getElementById("lessonSummary").textContent = currentLesson.summary;
+      document.getElementById("lessonBlocks").innerHTML = currentLesson.blocks.map(block => `
+        <div class="lesson-box" style="margin-bottom:12px;">
+          <div><strong>${block.heading}</strong></div>
+          <div class="spacer-12"></div>
+          <div class="muted">${block.body}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("walkthroughQuestion").textContent = q.question;
+      document.getElementById("walkthroughConcept").innerHTML = `<strong>Main idea</strong><div class="spacer-12"></div><div class="muted">${q.concept}</div>`;
+      document.getElementById("walkthroughSteps").innerHTML = `<strong>How to build the answer</strong><div class="spacer-12"></div>${q.steps.map(step => `<div class="muted" style="margin-bottom:10px;">• ${step}</div>`).join("")}`;
+      document.getElementById("walkthroughModel").textContent = q.modelAnswer;
+    }
+
+    function renderScheme() {
+      const q = questionBank[questionIndex];
+      document.getElementById("schemeQuestionButtons").innerHTML = questionBank.map((question, index) => `
+        <button class="btn ${questionIndex === index ? "active" : "soft"}" onclick="selectQuestion(${index})">Q${question.id}</button>
+      `).join("");
+      document.getElementById("schemeQuestion").textContent = q.question;
+      document.getElementById("schemeBreakdown").innerHTML = q.keyChecks.map(item => `
+        <div class="scheme-item">
+          <div>
+            <div><strong>${item.label}</strong></div>
+            <div class="scheme-desc">Looks for: ${item.patterns.join(" , ")}</div>
+          </div>
+          <div class="scheme-score">${item.marks} mark${item.marks > 1 ? "s" : ""}</div>
+        </div>
+      `).join("");
+      document.getElementById("schemeModel").textContent = q.modelAnswer;
+      document.getElementById("schemeHints").innerHTML = `<strong>Hints markers look for</strong><div class="spacer-12"></div>${q.hints.map(h => `<div class="muted" style="margin-bottom:10px;">• ${h}</div>`).join("")}`;
+    }
+
+    function renderMenu() {
+      document.getElementById("practiceView").classList.toggle("hidden", activeMenu !== "practice");
+      document.getElementById("learnView").classList.toggle("hidden", activeMenu !== "learn");
+      document.getElementById("schemeView").classList.toggle("hidden", activeMenu !== "scheme");
+      document.getElementById("menuPractice").classList.toggle("active", activeMenu === "practice");
+      document.getElementById("menuLearn").classList.toggle("active", activeMenu === "learn");
+      document.getElementById("menuScheme").classList.toggle("active", activeMenu === "scheme");
+    }
+
+    function renderAll() {
+      renderMenu();
+      renderPractice();
+      renderLearn();
+      renderScheme();
+    }
+
+    function selectLesson(index) {
+      lessonIndex = index;
+      renderLearn();
+    }
+
+    function selectQuestion(index) {
+      questionIndex = index;
+      renderAll();
+    }
+
+    document.getElementById("menuPractice").onclick = () => { activeMenu = "practice"; renderMenu(); };
+    document.getElementById("menuLearn").onclick = () => { activeMenu = "learn"; renderMenu(); renderLearn(); };
+    document.getElementById("menuScheme").onclick = () => { activeMenu = "scheme"; renderMenu(); renderScheme(); };
+
+    document.getElementById("easyBtn").onclick = () => { difficulty = "Easy"; renderPractice(); };
+    document.getElementById("mediumBtn").onclick = () => { difficulty = "Medium"; renderPractice(); };
+    document.getElementById("hardBtn").onclick = () => { difficulty = "Hard"; renderPractice(); };
+    document.getElementById("nextBtn").onclick = nextQuestion;
+    document.getElementById("clearBtn").onclick = clearAnswer;
+    document.getElementById("runBtn").onclick = renderPractice;
+
+    document.getElementById("hintBtn").onclick = () => {
+      hintBox.classList.toggle("hidden");
+      hintSpacer.classList.toggle("hidden");
+      document.getElementById("hintBtn").textContent = hintBox.classList.contains("hidden") ? "Show hints" : "Hide hints";
+    };
+
+    document.getElementById("modelBtn").onclick = () => {
+      modelBox.classList.toggle("hidden");
+      document.getElementById("modelBtn").textContent = modelBox.classList.contains("hidden") ? "Show model answer" : "Hide model answer";
+    };
+
+    codeInput.addEventListener("input", () => {
+      updateLineNumbers();
+      renderPractice();
+    });
+
+    codeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        renderPractice();
+      }
+    });
+
+    document.getElementById("snippetBar").innerHTML = snippets.map(snippet => `
+      <button class="btn soft" onclick='insertSnippet(${JSON.stringify(snippet)})'>${snippet.replace(/\n/g, " ↵ ")}</button>
+    `).join("");
+
+    updateLineNumbers();
+    renderAll();
+  </script>
+</body>
+</html>
